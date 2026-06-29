@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Friends of Trout Brook — Dover, MA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal-dark:  #1a5257;   /* dark teal from logo */
+      --teal:       #236b72;   /* primary logo teal */
+      --teal-mid:   #2e8a8f;   /* lighter teal accent */
+      --teal-light: #4aacb0;   /* highlight */
+      --river:      #4aacb0;   /* water accent */
+      --cream:      #f5f0e8;   /* logo background cream */
+      --foam:       #eef5f5;   /* page background tint */
+      --white:      #ffffff;
+      --ink:        #1a2e2f;
+      --muted:      #4a6668;
+      --stone:      #7a9496;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--ink);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: var(--teal-dark);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw;
+      height: 68px;
+      box-shadow: 0 2px 12px rgba(0,0,0,.25);
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 12px;
+      text-decoration: none;
+    }
+    .nav-logo img {
+      height: 48px;
+      width: 48px;
+      object-fit: contain;
+      border-radius: 50%;
+      background: var(--cream);
+      padding: 2px;
+    }
+    .nav-logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: .95rem;
+      color: var(--white);
+      line-height: 1.2;
+    }
+    .nav-logo-text span {
+      color: var(--teal-light);
+      display: block;
+      font-size: .7rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      letter-spacing: .08em;
+    }
+    nav ul { list-style: none; display: flex; gap: 2rem; }
+    nav ul a {
+      color: rgba(255,255,255,.75);
+      text-decoration: none;
+      font-size: .875rem;
+      font-weight: 500;
+      letter-spacing: .03em;
+      transition: color .2s;
+    }
+    nav ul a:hover { color: var(--white); }
+    .nav-donate-btn {
+      background: var(--teal-mid) !important;
+      color: var(--white) !important;
+      padding: .4rem 1.1rem;
+      border-radius: 4px;
+      transition: background .2s !important;
+    }
+    .nav-donate-btn:hover { background: var(--teal-light) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      text-align: center;
+      padding: 80px 5vw 80px;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('fotb-assets/stream-forest.jpg');
+      background-size: cover;
+      background-position: center 40%;
+      filter: brightness(.45);
+    }
+    .hero-wave {
+      position: absolute; bottom: -2px; left: 0; right: 0; line-height: 0;
+      z-index: 2;
+    }
+    .hero-wave svg { display: block; width: 100%; }
+    .hero-content { position: relative; z-index: 3; max-width: 740px; }
+    .hero-logo {
+      width: 110px; height: 110px;
+      object-fit: contain;
+      border-radius: 50%;
+      background: rgba(245,240,232,.12);
+      border: 2px solid rgba(255,255,255,.25);
+      padding: 8px;
+      margin-bottom: 1.5rem;
+    }
+    .hero-eyebrow {
+      font-size: .72rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--teal-light);
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 5.5vw, 3.75rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 em { font-style: normal; color: var(--teal-light); }
+    .hero p {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,.8);
+      max-width: 560px;
+      margin: 0 auto 2.25rem;
+      font-weight: 300;
+      line-height: 1.7;
+    }
+    .hero-ctas { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      padding: .75rem 1.75rem;
+      border-radius: 4px;
+      font-size: .9rem;
+      font-weight: 600;
+      letter-spacing: .03em;
+      transition: background .2s, color .2s, transform .15s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--teal-mid); color: var(--white); }
+    .btn-primary:hover { background: var(--teal-light); }
+    .btn-outline { border: 1.5px solid rgba(255,255,255,.5); color: var(--white); }
+    .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,.1); }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      background: var(--teal-dark);
+      display: flex; justify-content: center; flex-wrap: wrap;
+    }
+    .stat {
+      padding: 1.75rem 3rem;
+      text-align: center;
+      border-right: 1px solid rgba(255,255,255,.12);
+    }
+    .stat:last-child { border-right: none; }
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--teal-light);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: .72rem;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: rgba(255,255,255,.6);
+      margin-top: .3rem;
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 5vw; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-eyebrow {
+      font-size: .7rem;
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      color: var(--teal-mid);
+      font-weight: 600;
+      margin-bottom: .6rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      font-weight: 600;
+      line-height: 1.2;
+      margin-bottom: 1.25rem;
+      color: var(--teal-dark);
+    }
+    .section-lead {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 580px;
+      line-height: 1.75;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--white); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+      margin-top: 3.5rem;
+    }
+    .about-image {
+      width: 100%;
+      border-radius: 6px;
+      display: block;
+      object-fit: cover;
+      height: 340px;
+      box-shadow: 0 8px 32px rgba(26,82,87,.15);
+    }
+    .about-caption {
+      font-size: .75rem;
+      color: var(--stone);
+      margin-top: .5rem;
+      font-style: italic;
+    }
+    .about-text p {
+      color: var(--muted);
+      font-size: .95rem;
+      line-height: 1.85;
+      margin-bottom: 1.25rem;
+    }
+    .about-pillars { display: flex; flex-direction: column; gap: 1.4rem; margin-top: 2rem; }
+    .pillar { display: flex; gap: 1rem; align-items: flex-start; }
+    .pillar-icon {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: var(--foam);
+      border: 1.5px solid #c5dfe0;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      color: var(--teal-mid);
+    }
+    .pillar-icon svg { width: 16px; height: 16px; }
+    .pillar h3 { font-size: .9rem; font-weight: 600; margin-bottom: .2rem; color: var(--teal-dark); }
+    .pillar p { font-size: .85rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── GALLERY ── */
+    #gallery { background: var(--foam); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: 260px 260px;
+      gap: 10px;
+      margin-top: 2.5rem;
+    }
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .gallery-item:first-child {
+      grid-column: 1 / 3;
+      grid-row: 1 / 2;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .5s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.04); }
+    .gallery-caption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(26,42,47,.75));
+      color: white;
+      padding: .6rem .9rem;
+      font-size: .78rem;
+      font-weight: 500;
+      letter-spacing: .02em;
+      opacity: 0;
+      transition: opacity .3s;
+    }
+    .gallery-item:hover .gallery-caption { opacity: 1; }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed; inset: 0; z-index: 1000;
+      background: rgba(10,20,22,.92);
+      align-items: center; justify-content: center;
+    }
+    .lightbox.active { display: flex; }
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 88vh;
+      object-fit: contain;
+      border-radius: 4px;
+      box-shadow: 0 24px 80px rgba(0,0,0,.6);
+    }
+    .lightbox-close {
+      position: absolute; top: 1.5rem; right: 1.5rem;
+      color: white; font-size: 2rem; cursor: pointer;
+      background: none; border: none; line-height: 1;
+      opacity: .8;
+    }
+    .lightbox-close:hover { opacity: 1; }
+    .lightbox-caption {
+      position: absolute; bottom: 1.5rem; left: 0; right: 0;
+      text-align: center;
+      color: rgba(255,255,255,.7);
+      font-size: .85rem;
+    }
+
+    /* ── NEWS ── */
+    #news { background: var(--white); }
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+      margin-top: 3rem;
+    }
+    .news-card {
+      background: var(--white);
+      border: 1px solid #c5dfe0;
+      border-radius: 6px;
+      overflow: hidden;
+      transition: box-shadow .2s, transform .2s;
+    }
+    .news-card:hover { box-shadow: 0 8px 28px rgba(26,82,87,.12); transform: translateY(-2px); }
+    .news-card-bar { height: 5px; background: var(--teal-mid); }
+    .news-card-body { padding: 1.4rem; }
+    .news-tag {
+      font-size: .67rem;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--teal-mid);
+      font-weight: 600;
+      margin-bottom: .5rem;
+    }
+    .news-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.35;
+      margin-bottom: .6rem;
+      color: var(--teal-dark);
+    }
+    .news-card p { font-size: .85rem; color: var(--muted); line-height: 1.6; }
+    .news-card-footer {
+      padding: .85rem 1.4rem;
+      border-top: 1px solid var(--foam);
+      font-size: .77rem;
+      color: var(--stone);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .read-more { color: var(--teal-mid); text-decoration: none; font-weight: 600; font-size: .78rem; }
+    .read-more:hover { text-decoration: underline; }
+
+    /* ── DONATE ── */
+    #donate { background: var(--teal-dark); }
+    .donate-inner { max-width: 720px; margin: 0 auto; text-align: center; }
+    #donate .section-eyebrow { color: var(--teal-light); }
+    #donate .section-title { color: var(--white); }
+    #donate .section-lead { color: rgba(255,255,255,.65); max-width: 100%; margin: 0 auto 2.5rem; }
+    .donate-amounts { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2rem; }
+    .amount-btn {
+      background: rgba(255,255,255,.08);
+      border: 1.5px solid rgba(255,255,255,.22);
+      color: var(--white);
+      border-radius: 4px;
+      padding: .65rem 1.5rem;
+      font-size: .95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background .2s, border-color .2s;
+      font-family: 'Inter', sans-serif;
+    }
+    .amount-btn:hover, .amount-btn.active { background: var(--teal-mid); border-color: var(--teal-mid); }
+    .donate-note { font-size: .8rem; color: rgba(255,255,255,.4); margin-top: 1.25rem; }
+    .donate-note a { color: var(--teal-light); text-decoration: none; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0e2e30;
+      color: rgba(255,255,255,.45);
+      padding: 2.5rem 5vw;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+      font-size: .8rem;
+    }
+    .footer-org { color: rgba(255,255,255,.7); font-weight: 500; margin-bottom: .2rem; }
+    footer a { color: rgba(255,255,255,.45); text-decoration: none; }
+    footer a:hover { color: var(--white); }
+    .footer-links { display: flex; gap: 1.5rem; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .news-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .gallery-item:first-child { grid-column: 1 / 3; }
+      nav ul { display: none; }
+      .stat { padding: 1.25rem 2rem; }
+    }
+    @media (max-width: 600px) {
+      .news-grid { grid-template-columns: 1fr; }
+      .stats-bar { flex-direction: column; }
+      .stat { border-right: none; border-bottom: 1px solid rgba(255,255,255,.1); }
+      .gallery-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+      .gallery-item:first-child { grid-column: 1; }
+      .gallery-item { height: 220px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="nav-logo">
+    <img src="fotb-assets/logo.png" alt="Friends of Trout Brook logo" />
+    <div class="nav-logo-text">
+      The Friends of Trout Brook
+      <span>Dover, Massachusetts · 501(c)(3)</span>
+    </div>
+  </a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#news">News &amp; Events</a></li>
+    <li><a href="#donate" class="nav-donate-btn">Donate</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <img src="fotb-assets/logo.png" alt="FOTB Logo" class="hero-logo" />
+    <p class="hero-eyebrow">Dover, Massachusetts · Est. 2025 · 501(c)(3) Nonprofit</p>
+    <h1>Protecting <em>Trout Brook</em><br>for wild native brook trout.</h1>
+    <p>Born out of the Native Fish Coalition's 2-year ecological assessment, Friends of Trout Brook is working to restore this unique coldwater stream just outside of Boston.</p>
+    <div class="hero-ctas">
+      <a href="#donate" class="btn btn-primary">Support Our Mission</a>
+      <a href="#about" class="btn btn-outline">Learn More</a>
+    </div>
+  </div>
+  <div class="hero-wave">
+    <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,40 C200,80 400,10 720,45 C1000,75 1250,15 1440,45 L1440,80 L0,80 Z" fill="white"/>
+    </svg>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat"><div class="stat-number">2yr</div><div class="stat-label">NFC ecological study</div></div>
+  <div class="stat"><div class="stat-number">Wild</div><div class="stat-label">Native brook trout present</div></div>
+  <div class="stat"><div class="stat-number">Dover</div><div class="stat-label">Trout Brook watershed, MA</div></div>
+  <div class="stat"><div class="stat-number">501(c)(3)</div><div class="stat-label">Registered nonprofit</div></div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <p class="section-eyebrow">Who We Are</p>
+    <h2 class="section-title">A brook worth fighting for.</h2>
+    <p class="section-lead">Trout Brook in Dover is a rare thing — a stream close to Boston that still holds wild, native brook trout. Our mission is to keep it that way.</p>
+
+    <div class="about-grid">
+      <div>
+        <img src="fotb-assets/headwaters.jpg" alt="The headwaters of Trout Brook" class="about-image" />
+        <p class="about-caption">The headwaters of Trout Brook, Dover, MA</p>
+      </div>
+      <div class="about-text">
+        <p>The Friends of Trout Brook formed as a direct result of the Native Fish Coalition's landmark two-year assessment of Trout Brook in Dover, Massachusetts. That study identified a range of impairments — dams, stream crossings, beaver activity, and rising water temperatures — that have depressed, and in some reaches potentially eliminated, the wild brook trout population.</p>
+        <p>Concerned local anglers and conservationists came together to create a formal 501(c)(3) organization to carry this work forward. Without a local presence, meaningful mitigation would have been an uphill battle. With one, we can work directly with NFC, state agencies, and the Town of Dover to correct what's gone wrong.</p>
+        <div class="about-pillars">
+          <div class="pillar">
+            <div class="pillar-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V12M12 12C12 6 6 4 3 7M12 12C12 6 18 4 21 7"/></svg>
+            </div>
+            <div>
+              <h3>Stream &amp; Habitat Restoration</h3>
+              <p>Working to address the dams, impoundments, and stream crossings that block fish passage and raise water temperatures along the corridor.</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+            </div>
+            <div>
+              <h3>Water Temperature Monitoring</h3>
+              <p>Deploying temperature loggers throughout the watershed to track coldwater conditions critical to brook trout survival.</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div>
+              <h3>Community &amp; Advocacy</h3>
+              <p>Partnering with the Native Fish Coalition, Charles River Watershed Association, and MA Division of Fisheries &amp; Wildlife to drive meaningful change.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-inner">
+    <p class="section-eyebrow">On the Brook</p>
+    <h2 class="section-title">Trout Brook in all its complexity.</h2>
+    <p class="section-lead">From the headwaters to the impoundments, photos from NFC's 2023–2024 ecological assessment document both the beauty and the challenges facing this stream.</p>
+
+    <div class="gallery-grid">
+      <div class="gallery-item" onclick="openLightbox('fotb-assets/stream-forest.jpg', 'Trout Brook flowing through the Dover forest — the stream at its finest')">
+        <img src="fotb-assets/stream-forest.jpg" alt="Trout Brook through forest" />
+        <div class="gallery-caption">Trout Brook flowing through Dover forest</div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('fotb-assets/headwaters.jpg', 'The headwaters of Trout Brook')">
+        <img src="fotb-assets/headwaters.jpg" alt="Headwaters of Trout Brook" />
+        <div class="gallery-caption">The headwaters</div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('fotb-assets/beaver-dam.jpg', 'A large dry-top fish-blocking beaver dam on mainstem Trout Brook')">
+        <img src="fotb-assets/beaver-dam.jpg" alt="Researcher at beaver dam on Trout Brook" />
+        <div class="gallery-caption">Fish-blocking beaver dam, mainstem Trout Brook</div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('fotb-assets/dam-waterfall.jpg', 'One of the historical dams on the watershed — a 6–8 ft vertical drop blocking fish passage')">
+        <img src="fotb-assets/dam-waterfall.jpg" alt="Historic dam on Trout Brook" />
+        <div class="gallery-caption">Historic dam — a major barrier to fish passage</div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('fotb-assets/temp-loggers.jpg', 'Temperature logger deployment across the watershed — tracking coldwater conditions for brook trout')">
+        <img src="fotb-assets/temp-loggers.jpg" alt="Temperature logger deployment" />
+        <div class="gallery-caption">Temperature logger deployment</div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('fotb-assets/efishing.jpg', 'Electrofishing surveys to locate and document wild native brook trout populations')">
+        <img src="fotb-assets/efishing.jpg" alt="Electrofishing survey on Trout Brook" />
+        <div class="gallery-caption">Electrofishing surveys — documenting brook trout</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+  <img src="" id="lightbox-img" alt="" />
+  <div class="lightbox-caption" id="lightbox-caption"></div>
+</div>
+
+<!-- NEWS & EVENTS -->
+<section id="news">
+  <div class="section-inner">
+    <p class="section-eyebrow">News &amp; Events</p>
+    <h2 class="section-title">What's happening at Trout Brook.</h2>
+    <p class="section-lead">Updates from the watershed — monitoring results, community meetings, and restoration milestones.</p>
+    <div class="news-grid">
+      <div class="news-card">
+        <div class="news-card-bar"></div>
+        <div class="news-card-body">
+          <div class="news-tag">Organization</div>
+          <h3>Friends of Trout Brook Officially Incorporated as 501(c)(3)</h3>
+          <p>Local anglers and conservationists have formally organized to address the impairments identified by NFC's landmark study of this native brook trout stream.</p>
+        </div>
+        <div class="news-card-footer">
+          <span>2025</span>
+          <a href="#" class="read-more">Read more →</a>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-card-bar" style="background:var(--teal-dark);"></div>
+        <div class="news-card-body">
+          <div class="news-tag" style="color:var(--teal-dark);">Partnership</div>
+          <h3>Meeting with Native Fish Coalition to Plan Next Steps</h3>
+          <p>FOTB will be meeting with NFC shortly to discuss mitigation strategies, restoration priorities, and what it will take to bring brook trout back to their historic levels.</p>
+        </div>
+        <div class="news-card-footer">
+          <span>Coming soon</span>
+          <a href="#" class="read-more">Stay tuned →</a>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-card-bar" style="background:var(--stone);"></div>
+        <div class="news-card-body">
+          <div class="news-tag" style="color:var(--stone);">Science</div>
+          <h3>NFC Ecological Assessment: 2023–2024 Findings</h3>
+          <p>The Native Fish Coalition's two-year study identified dams, stream crossings, and thermal impairments as key threats to Trout Brook's wild brook trout population.</p>
+        </div>
+        <div class="news-card-footer">
+          <span>NativeFishCoalition.org</span>
+          <a href="https://nativefishcoalition.org/campaigns/2023/3/17/holistic-stream-assessmentrestoration-trout-brook-dover-massachusetts" target="_blank" class="read-more">View study →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DONATE -->
+<section id="donate">
+  <div class="donate-inner">
+    <p class="section-eyebrow">Support Us</p>
+    <h2 class="section-title">Help us restore Trout Brook.</h2>
+    <p class="section-lead">Friends of Trout Brook is an all-volunteer 501(c)(3). Every dollar goes directly toward restoration, monitoring, and advocacy for this irreplaceable cold-water stream.</p>
+    <div class="donate-amounts">
+      <button class="amount-btn" onclick="setAmount(this)">$25</button>
+      <button class="amount-btn active" onclick="setAmount(this)">$50</button>
+      <button class="amount-btn" onclick="setAmount(this)">$100</button>
+      <button class="amount-btn" onclick="setAmount(this)">$250</button>
+      <button class="amount-btn" onclick="setAmount(this)">Other</button>
+    </div>
+    <a href="#" class="btn btn-primary" style="font-size:1rem; padding:.9rem 2.5rem;">Donate Securely</a>
+    <p class="donate-note">Tax-deductible · 501(c)(3) · Questions? <a href="mailto:info@troutbrookdover.org">info@troutbrookdover.org</a></p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-org">The Friends of Trout Brook</div>
+    <div>© 2025 · 501(c)(3) Nonprofit · Dover, Massachusetts</div>
+    <div style="margin-top:.25rem;"><a href="https://nativefishcoalition.org" target="_blank">Partner: Native Fish Coalition</a></div>
+  </div>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#news">News</a>
+    <a href="#donate">Donate</a>
+    <a href="mailto:info@troutbrookdover.org">Contact</a>
+  </div>
+</footer>
+
+<script>
+function setAmount(btn) {
+  document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function openLightbox(src, caption) {
+  const lb = document.getElementById('lightbox');
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox-caption').textContent = caption;
+  lb.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox(e) {
+  if (!e || e.target === document.getElementById('lightbox') || e.target.classList.contains('lightbox-close')) {
+    document.getElementById('lightbox').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox({target: document.getElementById('lightbox')}); });
+</script>
+
+</body>
+</html>
